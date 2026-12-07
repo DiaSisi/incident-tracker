@@ -81,7 +81,7 @@ Subiría las imágenes Docker a **Amazon ECR** y correría el frontend y el back
 Cambiaría el almacenamiento en memoria de `store.ts` por **Amazon RDS for PostgreSQL** en modo Multi-AZ. Así tendría backups automáticos, recuperación ante fallos si se cae una zona y los datos persistidos de verdad.
 
 ### Secretos y variables
-No dejaría credenciales ni en el código ni en variables normales. Las contraseñas de la base de datos y claves sensibles irían en **AWS Secrets Manager** (con rotación automática para RDS) y se inyectarían al iniciar el contenedor usando un rol IAM (*Task Execution Role*) con permiso solo para leer la claves. Las variables que no son confidenciales (`PORT`, `NODE_ENV`) las pondría en **SSM Parameter Store**.
+No dejaría credenciales ni en el código ni en variables normales. Las contraseñas de la base de datos y claves sensibles irían en **AWS Secrets Manager** (con rotación automática para RDS) y se inyectarían al iniciar el contenedor usando un rol IAM (*Task Execution Role*) con permiso solo para leer las credenciales. Las variables que no son confidenciales (`PORT`, `NODE_ENV`) las pondría en **SSM Parameter Store**.
 
 ### Red y seguridad
 Dividiría la VPC en tres niveles de subredes:
